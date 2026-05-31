@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Emerald Digital Academy CBT Lite - Vocabulary Development</title>
+<style>
+:root{
+  --bg:#08150f;
+  --bg-2:#0d2018;
+  --panel:rgba(255,255,255,.08);
+  --panel-2:rgba(255,255,255,.12);
+  --line:rgba(255,255,255,.12);
+  --text:#ecfff6;
+  --muted:#b6d8c5;
+  --green:#16a34a;
+  --green-2:#22c55e;
+  --emerald:#10b981;
+  --yellow:#fbbf24;
+  --blue:#3b82f6;
+  --danger:#ef4444;
+  --grey:#6b7280;
+  --shadow:0 20px 50px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#06100b 30%,#08150f 100%);color:var(--text)}
+body{min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:none}
+.hidden{display:none !important}
+.shell{max-width:1320px;margin:0 auto;padding:20px}
+.hero{
+  background:linear-gradient(135deg,rgba(16,185,129,.28),rgba(34,197,94,.12),rgba(59,130,246,.14));
+  border:1px solid var(--line);border-radius:28px;padding:24px;box-shadow:var(--shadow);backdrop-filter:blur(18px)
+}
+.hero h1{margin:0;font-size:clamp(1.6rem,3vw,2.5rem)}
+.hero p{margin:8px 0 0;color:var(--muted)}
+.credit{margin-top:12px;font-size:.95rem;color:#d8fff0}
+.grid{display:grid;gap:20px}
+.layout{grid-template-columns:minmax(0,1fr) 320px;align-items:start}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:18px;
+  box-shadow:var(--shadow);backdrop-filter:blur(16px)
+}
+.dashboard{
+  position:sticky;top:12px;z-index:20;display:flex;gap:12px;align-items:stretch;
+  justify-content:space-between;flex-wrap:wrap;margin:14px 0 12px
+}
+.dashMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;flex:1 1 680px}
+.dashActions{display:grid;grid-template-columns:minmax(150px,170px) minmax(150px,180px);gap:12px;align-items:stretch}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px 14px;min-height:70px}
+.metric .label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.metric .value{font-weight:700;font-size:1rem;line-height:1.2}
+.timerBox{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.25)}
+.finishBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff;border-radius:18px;padding:14px 16px;font-weight:800;min-height:70px;box-shadow:var(--shadow)}
+.finishBtn:disabled{opacity:.5;cursor:not-allowed}
+.questionCard{min-height:360px}
+.questionPrompt{font-size:1.15rem;line-height:1.7;margin:0 0 18px}
+.questionPrompt u{font-weight:800;text-decoration-thickness:3px;text-underline-offset:4px;color:#fff}
+.examBadges{margin:0 0 12px}
+.sectionInstruction{margin:0 0 12px}
+.sectionBadge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);color:#dbeafe;font-size:.88rem;margin-bottom:14px}
+.optionList{display:grid;gap:12px}
+.option{
+  display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.2s ease
+}
+.option:hover{transform:translateY(-1px);background:rgba(255,255,255,.07)}
+.option input{margin-top:4px;accent-color:var(--emerald)}
+.option.selected{border-color:rgba(34,197,94,.55);background:rgba(16,185,129,.12)}
+.navRow{display:flex;justify-content:space-between;gap:12px;margin-top:18px;flex-wrap:wrap}
+.navBtn,.ghostBtn,.primaryBtn,.dangerBtn,.flagBtn{
+  border-radius:16px;padding:13px 18px;font-weight:700
+}
+.navBtn,.ghostBtn,.flagBtn{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.primaryBtn{background:linear-gradient(135deg,var(--emerald),var(--green));color:#fff}
+.dangerBtn{background:linear-gradient(135deg,#ef4444,#b91c1c);color:#fff}
+.flagBtn.active{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.42);color:#fde68a}
+.palette{position:sticky;top:98px}
+.paletteGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.pill{
+  width:100%;aspect-ratio:1;border-radius:14px;font-weight:800;color:#fff;border:1px solid transparent;background:var(--grey)
+}
+.pill.current{background:var(--blue)}
+.pill.answered{background:var(--green)}
+.pill.flagged{background:var(--yellow);color:#1f2937}
+.pill.current.flagged{box-shadow:inset 0 0 0 3px rgba(251,191,36,.95)}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px;font-size:.88rem;color:var(--muted)}
+.legendItem{display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:999px;background:var(--grey)}
+.dot.flagged{background:var(--yellow)}
+.dot.answered{background:var(--green)}
+.dot.current{background:var(--blue)}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line);color:var(--muted);font-size:.88rem}
+.authGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.field{display:grid;gap:8px}
+.field label{font-size:.92rem;color:var(--muted)}
+.field input,.field select{
+  width:100%;padding:14px 16px;border-radius:16px;border:1px solid var(--line);
+  background:rgba(255,255,255,.05);color:var(--text)
+}
+.notice{padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted)}
+.notice strong{color:var(--text)}
+.notice.instructions{background:rgba(59,130,246,.08);border-color:rgba(59,130,246,.22)}
+.notice.warning{background:rgba(239,68,68,.08);border-color:rgba(239,68,68,.24)}
+.statusRow{display:flex;flex-wrap:wrap;gap:10px}
+.resultGrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.resultMetric{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.resultMetric h3{margin:0;color:var(--muted);font-size:.86rem}
+.resultMetric p{margin:10px 0 0;font-size:1.35rem;font-weight:800}
+.reviewItem{padding:18px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--line);margin-top:14px}
+.reviewItem h4{margin:0 0 12px;font-size:1rem}
+.choiceTag{display:inline-block;padding:6px 10px;border-radius:999px;font-size:.82rem;margin:4px 8px 0 0;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.choiceTag.correct{background:rgba(34,197,94,.16);border-color:rgba(34,197,94,.4)}
+.choiceTag.wrong{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.4)}
+.choiceTag.missed{background:rgba(251,191,36,.16);border-color:rgba(251,191,36,.4);color:#fde68a}
+.modalBackdrop{position:fixed;inset:0;background:rgba(3,7,5,.7);display:flex;align-items:center;justify-content:center;padding:20px;z-index:100}
+.modal{width:min(560px,100%);background:#0c1d16;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+.modal h3{margin-top:0}
+.modalActions{display:flex;justify-content:flex-end;gap:12px;margin-top:18px;flex-wrap:wrap}
+.kv{display:grid;grid-template-columns:1fr auto;gap:8px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.small{font-size:.88rem;color:var(--muted)}
+.footerNote{padding:16px 0 40px;color:var(--muted);text-align:center}
+.mono{font-variant-numeric:tabular-nums}
+@media (max-width: 1024px){
+  .layout{grid-template-columns:1fr}
+  .palette{position:static}
+}
+@media (max-width: 900px){
+  .dashMeta{grid-template-columns:1fr}
+  .dashActions{grid-template-columns:1fr 1fr;width:100%}
+}
+@media (max-width: 820px){
+  .dashActions{grid-template-columns:1fr}
+  .authGrid,.resultGrid{grid-template-columns:1fr}
+}
+
+@media (max-width: 1024px){
+  .shell{padding:16px}
+  .dashboard{
+    position:static;
+    display:grid;
+    grid-template-columns:1fr;
+    gap:10px;
+    margin:12px 0;
+  }
+  .dashMeta{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    flex:none;
+  }
+  .dashActions{
+    grid-template-columns:1fr 1fr;
+    width:100%;
+  }
+  .layout{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .palette{
+    position:static;
+    top:auto;
+    order:2;
+    margin-top:0;
+  }
+  .questionCard{
+    min-height:auto;
+  }
+}
+@media (max-width: 820px){
+  .shell{padding:12px}
+  .hero{padding:18px;border-radius:22px}
+  .card{padding:16px;border-radius:20px}
+  .dashboard{gap:8px}
+  .dashMeta{
+    grid-template-columns:1fr;
+    gap:8px;
+  }
+  .dashActions{
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+  }
+  .metric,
+  .finishBtn{
+    min-height:58px;
+    padding:10px 12px;
+    border-radius:16px;
+  }
+  .metric .label{font-size:.74rem;margin-bottom:4px}
+  .metric .value{font-size:.95rem}
+  .questionPrompt{
+    font-size:1.02rem;
+    line-height:1.6;
+  }
+  .navRow{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .navRow > div{
+    width:100%;
+    justify-content:space-between;
+  }
+  .navRow button{
+    flex:1 1 0;
+    min-width:0;
+  }
+  .paletteGrid{
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    gap:8px;
+  }
+}
+@media (max-width: 520px){
+  .statusRow{
+    gap:8px;
+  }
+  .badge{
+    font-size:.8rem;
+    padding:7px 10px;
+  }
+  .dashActions{
+    grid-template-columns:1fr;
+  }
+  .paletteGrid{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+  }
+}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <section class="hero">
+    <h1>Emerald Digital Academy CBT Practice System</h1>
+    <p>Simple • Smart • Beautiful • Exam-Ready</p>
+    <div class="credit">Created by <strong>Jacinta Njideka Ewuzie</strong> • Powered by <strong>Emerald Digital Academy</strong></div>
+  </section>
+
+  <section id="startView" class="grid" style="margin-top:20px;">
+    <div class="card">
+      <div class="statusRow">
+        <span class="badge">Subject: English Language</span>
+        <span class="badge">Topic: Vocabulary Development</span>
+        <span class="badge">Sub-topic: Antonyms and Synonyms</span>
+        <span class="badge">Class: SS 1–3</span>
+        <span class="badge">40 Questions • 20 Minutes • 2.5 Marks Each</span>
+      </div>
+      <div class="notice instructions" style="margin-top:16px;">
+        <strong>Instruction:</strong> Answer all questions as carefully as you can. Questions 1–20 are on <strong>Synonyms</strong> while Questions 21–40 are on <strong>Antonyms</strong>. Use the <strong>question palette</strong> to move quickly between questions. The <strong>timer</strong> and the <strong>red submit button</strong> remain at the top right during the test. At <strong>00:00</strong>, the test will submit automatically and your score, percentage, marks, correct answers, wrong answers, and unattempted questions will be displayed.
+      </div>
+      <div class="notice" style="margin-top:14px;">
+        <strong>Palette Guide:</strong> Grey = unanswered, Green = answered, Blue = current question, Yellow = flagged question.
+      </div>
+      <div class="authGrid" style="margin-top:18px;">
+        <div class="field">
+          <label for="candidateName">Full Name</label>
+          <input id="candidateName" type="text" placeholder="Enter student full name" />
+        </div>
+        <div class="field">
+          <label for="candidateClass">Class</label>
+          <select id="candidateClass">
+            <option value="SS 1">SS 1</option>
+            <option value="SS 2">SS 2</option>
+            <option value="SS 3">SS 3</option>
+          </select>
+        </div>
+      </div>
+      <div class="notice warning" style="margin-top:18px;">
+        <strong>Important:</strong> Once the test begins, the 20-minute timer starts immediately. Make sure the student is ready before clicking Start Test.
+      </div>
+      <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button id="startBtn" class="primaryBtn">Start Test</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="examView" class="hidden">
+    <div class="dashboard">
+      <div class="dashMeta">
+        <div class="metric">
+          <span class="label">Candidate</span>
+          <div class="value" id="dashName">—</div>
+        </div>
+        <div class="metric">
+          <span class="label">Class / Group</span>
+          <div class="value" id="dashGroup">SS 1–3</div>
+        </div>
+        <div class="metric">
+          <span class="label">Progress</span>
+          <div class="value"><span id="currentIndex">1</span> / <span id="totalQuestions">40</span></div>
+        </div>
+      </div>
+      <div class="dashActions">
+        <div class="metric timerBox">
+          <span class="label">Time Remaining</span>
+          <div class="value mono" id="timer">20:00</div>
+        </div>
+        <button id="submitTopBtn" class="finishBtn">Submit Test</button>
+      </div>
+    </div>
+
+    <div class="card examBadges">
+      <div class="statusRow">
+        <span class="badge">Subject: English Language</span>
+        <span class="badge">Topic: Vocabulary Development</span>
+        <span class="badge">Sub-topic: Antonyms and Synonyms</span>
+        <span class="badge" id="examClassBadge">Class: SS 1</span>
+        <span class="badge">40 Questions • 20 Minutes • 2.5 Marks Each</span>
+      </div>
+    </div>
+
+    <div class="grid layout">
+      <div class="grid">
+        <div class="card">
+          <div class="notice instructions sectionInstruction" id="sectionInstruction">
+            <strong>Instruction:</strong> From options A to D, choose the word nearest in meaning to the <strong>underlined</strong> word or group of words as it is used in the sentence.
+          </div>
+        </div>
+
+        <div class="card questionCard">
+          <div class="sectionBadge" id="sectionBadge">Section: Synonyms</div>
+          <h2 style="margin:0 0 12px;">Question <span id="questionNumber">1</span></h2>
+          <p class="questionPrompt" id="questionText"></p>
+          <div id="optionList" class="optionList"></div>
+          <div class="navRow">
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button id="prevBtn" class="navBtn">Previous</button>
+              <button id="nextBtn" class="primaryBtn">Next</button>
+            </div>
+            <div style="display:flex;gap:12px;flex-wrap:wrap;">
+              <button id="flagBtn" class="flagBtn">Flag Question</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card palette">
+        <h3 style="margin-top:0;">Question Palette</h3>
+        <div id="paletteGrid" class="paletteGrid"></div>
+        <div class="legend">
+          <div class="legendItem"><span class="dot"></span> Unanswered</div>
+          <div class="legendItem"><span class="dot answered"></span> Answered</div>
+          <div class="legendItem"><span class="dot current"></span> Current</div>
+          <div class="legendItem"><span class="dot flagged"></span> Flagged</div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="resultView" class="hidden" style="margin-top:20px;">
+    <div class="card">
+      <div class="statusRow">
+        <span class="badge">Subject: English Language</span>
+        <span class="badge">Topic: Vocabulary Development</span>
+        <span class="badge">Sub-topic: Antonyms and Synonyms</span>
+        <span class="badge">Class: SS 1–3</span>
+      </div>
+      <h2 style="margin-bottom:8px;">Result Summary</h2>
+      <div class="small">Candidate: <span id="resultName">—</span> • Group: <span id="resultGroup">—</span></div>
+      <div class="resultGrid" style="margin-top:18px;">
+        <div class="resultMetric"><h3>Total Questions</h3><p id="resTotal">40</p></div>
+        <div class="resultMetric"><h3>Correct Answers</h3><p id="resCorrect">0</p></div>
+        <div class="resultMetric"><h3>Wrong Answers</h3><p id="resWrong">0</p></div>
+        <div class="resultMetric"><h3>Unattempted</h3><p id="resUnattempted">0</p></div>
+        <div class="resultMetric"><h3>Score</h3><p id="resScore">0/40</p></div>
+        <div class="resultMetric"><h3>Marks / Percentage</h3><p id="resMarks">0/100 • 0%</p></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:18px;">
+      <h3 style="margin-top:0;">Full Review</h3>
+      <div id="reviewList"></div>
+    </div>
+  </section>
+
+  <div id="submitModal" class="modalBackdrop hidden">
+    <div class="modal">
+      <h3>Submit Test?</h3>
+      <p class="small">Are you sure you want to submit your test? Any unanswered questions will be counted as unattempted.</p>
+      <div class="kv"><span>Answered Questions</span><strong id="modalAnswered">0</strong></div>
+      <div class="kv"><span>Unanswered Questions</span><strong id="modalUnanswered">40</strong></div>
+      <div class="modalActions">
+        <button id="cancelSubmitBtn" class="ghostBtn">Cancel</button>
+        <button id="confirmSubmitBtn" class="dangerBtn">Yes, Submit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footerNote">Emerald Digital Academy CBT Lite • English Language • Vocabulary Development • SS 1–3</div>
+</div>
+
+<script>
+window.QUESTION_BANK = {
+  "metadata": {
+    "platformName": "Emerald Digital Academy CBT Lite",
+    "header": "Emerald Digital Academy CBT Practice System",
+    "subheader": "Simple • Smart • Beautiful • Exam-Ready",
+    "createdBy": "Jacinta Njideka Ewuzie",
+    "poweredBy": "Emerald Digital Academy",
+    "subject": "English Language",
+    "topic": "Vocabulary Development",
+    "subTopic": "Antonyms and Synonyms",
+    "classRange": "SS 1–3",
+    "durationMinutes": 20,
+    "marksPerQuestion": 2.5
+  },
+  "questionBanks": {
+    "ss1_3_vocabulary": [
+      {
+        "section": "Synonyms",
+        "question": "Everybody condemned the ignoble role he played in the whole affair.",
+        "options": [
+          "embarrassing",
+          "extraordinary",
+          "dishonourable",
+          "honorary"
+        ],
+        "answer": "C",
+        "explanation": "\"Ignoble\" means dishonourable, shameful, or lacking integrity.",
+        "displayQuestion": "Everybody condemned the <u>ignoble</u> role he played in the whole affair."
+      },
+      {
+        "section": "Synonyms",
+        "question": "Frogs usually hibernate in cool places.",
+        "options": [
+          "hide",
+          "relax",
+          "rest",
+          "reproduce"
+        ],
+        "answer": "C",
+        "explanation": "\"Hibernate\" means to spend a period of inactivity or rest, especially during cold weather.",
+        "displayQuestion": "Frogs usually <u>hibernate</u> in cool places."
+      },
+      {
+        "section": "Synonyms",
+        "question": "My speech at the occasion was misconstrued and that was responsible for the misgiving.",
+        "options": [
+          "misquoted",
+          "misrepresented",
+          "misreported",
+          "misunderstood"
+        ],
+        "answer": "D",
+        "explanation": "\"Misconstrued\" means misunderstood or interpreted wrongly.",
+        "displayQuestion": "My speech at the occasion was <u>misconstrued</u> and that was responsible for the misgiving."
+      },
+      {
+        "section": "Synonyms",
+        "question": "He gave nebulous reasons for his actions.",
+        "options": [
+          "incorrect",
+          "vague",
+          "clear",
+          "precise"
+        ],
+        "answer": "B",
+        "explanation": "\"Nebulous\" means vague, unclear, or ill-defined.",
+        "displayQuestion": "He gave <u>nebulous</u> reasons for his actions."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The advice his friend gave him was priceless.",
+        "options": [
+          "worthless",
+          "useful",
+          "invaluable",
+          "helpful"
+        ],
+        "answer": "C",
+        "explanation": "\"Priceless\" means extremely valuable or invaluable.",
+        "displayQuestion": "The advice his friend gave him was <u>priceless</u>."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The politician promptly repudiated the claim of his opponent.",
+        "options": [
+          "refuted",
+          "disowned",
+          "accepted",
+          "refused"
+        ],
+        "answer": "A",
+        "explanation": "\"Repudiated\" means rejected or refuted.",
+        "displayQuestion": "The politician promptly <u>repudiated</u> the claim of his opponent."
+      },
+      {
+        "section": "Synonyms",
+        "question": "He employed unorthodox methods to fight his opponent and he defeated him.",
+        "options": [
+          "crude",
+          "unconventional",
+          "dishonest",
+          "aggressive"
+        ],
+        "answer": "B",
+        "explanation": "\"Unorthodox\" means unconventional or not following established practice.",
+        "displayQuestion": "He employed <u>unorthodox</u> methods to fight his opponent and he defeated him."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The policeman was commended and promoted for his deeds of prowess.",
+        "options": [
+          "goodness",
+          "warfare",
+          "diligence",
+          "courage"
+        ],
+        "answer": "D",
+        "explanation": "\"Prowess\" refers to bravery, courage, or exceptional ability.",
+        "displayQuestion": "The policeman was commended and promoted for his deeds of <u>prowess</u>."
+      },
+      {
+        "section": "Synonyms",
+        "question": "Last year, farmers complained of a lean harvest.",
+        "options": [
+          "an abundant",
+          "a thin",
+          "a poor",
+          "a surplus"
+        ],
+        "answer": "C",
+        "explanation": "\"A lean harvest\" means a poor or meagre harvest.",
+        "displayQuestion": "Last year, farmers complained of <u>a lean</u> harvest."
+      },
+      {
+        "section": "Synonyms",
+        "question": "Many youths usually disregard the advice of the elders much to their chagrin.",
+        "options": [
+          "disrespect",
+          "disobey",
+          "ignore",
+          "question"
+        ],
+        "answer": "C",
+        "explanation": "\"Disregard\" means ignore or pay no attention to.",
+        "displayQuestion": "Many youths usually <u>disregard</u> the advice of the elders much to their chagrin."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The renowned playwright was given the Nobel award.",
+        "options": [
+          "hardworking",
+          "fascinating",
+          "famous",
+          "wonderful"
+        ],
+        "answer": "C",
+        "explanation": "\"Renowned\" means famous or widely known.",
+        "displayQuestion": "The <u>renowned</u> playwright was given the Nobel award."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The recent events in the country are catastrophic.",
+        "options": [
+          "disastrous",
+          "unfortunate",
+          "evil",
+          "embarrassing"
+        ],
+        "answer": "A",
+        "explanation": "\"Catastrophic\" means disastrous or causing great damage.",
+        "displayQuestion": "The recent events in the country are <u>catastrophic</u>."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The points he made are not germane to the issue being discussed.",
+        "options": [
+          "contradictory",
+          "relevant",
+          "useful",
+          "realistic"
+        ],
+        "answer": "B",
+        "explanation": "\"Germane\" means relevant or closely related.",
+        "displayQuestion": "The points he made are not <u>germane</u> to the issue being discussed."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The attempt by the robbers to break into the bank was futile.",
+        "options": [
+          "successful",
+          "offensive",
+          "hostile",
+          "fruitless"
+        ],
+        "answer": "D",
+        "explanation": "\"Futile\" means fruitless or unsuccessful.",
+        "displayQuestion": "The attempt by the robbers to break into the bank was <u>futile</u>."
+      },
+      {
+        "section": "Synonyms",
+        "question": "I can't stand that man; he smokes a lot.",
+        "options": [
+          "agree with",
+          "tolerate",
+          "understand",
+          "encourage"
+        ],
+        "answer": "B",
+        "explanation": "\"Stand\" in this context means tolerate.",
+        "displayQuestion": "I can't <u>stand</u> that man; he smokes a lot."
+      },
+      {
+        "section": "Synonyms",
+        "question": "Old people are revered for their wisdom.",
+        "options": [
+          "respected",
+          "feared",
+          "preferred",
+          "famous"
+        ],
+        "answer": "A",
+        "explanation": "\"Revered\" means deeply respected.",
+        "displayQuestion": "Old people are <u>revered</u> for their wisdom."
+      },
+      {
+        "section": "Synonyms",
+        "question": "One of the fatal diseases in Africa is tuberculosis.",
+        "options": [
+          "serious",
+          "frightening",
+          "deadly",
+          "terrible"
+        ],
+        "answer": "C",
+        "explanation": "\"Fatal\" means deadly.",
+        "displayQuestion": "One of the <u>fatal</u> diseases in Africa is tuberculosis."
+      },
+      {
+        "section": "Synonyms",
+        "question": "Corruption in any form should not be tolerated as it is detrimental to the welfare of any society or community.",
+        "options": [
+          "inconvenient",
+          "unfortunate",
+          "injurious",
+          "useless"
+        ],
+        "answer": "C",
+        "explanation": "\"Detrimental\" means harmful or injurious.",
+        "displayQuestion": "Corruption in any form should not be tolerated as it is <u>detrimental</u> to the welfare of any society or community."
+      },
+      {
+        "section": "Synonyms",
+        "question": "The popular politician has been incarcerated.",
+        "options": [
+          "arrested",
+          "pardoned",
+          "cautioned",
+          "imprisoned"
+        ],
+        "answer": "D",
+        "explanation": "\"Incarcerated\" means imprisoned.",
+        "displayQuestion": "The popular politician has been <u>incarcerated</u>."
+      },
+      {
+        "section": "Synonyms",
+        "question": "Relations of the victims of the plane crash made frantic efforts to identify their relations by carefully examining the charred remains.",
+        "options": [
+          "burnt",
+          "rotten",
+          "dead",
+          "broken"
+        ],
+        "answer": "A",
+        "explanation": "\"Charred\" means burnt or scorched.",
+        "displayQuestion": "Relations of the victims of the plane crash made frantic efforts to identify their relations by carefully examining the <u>charred</u> remains."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The crops which the farmer planted were _____ by a group of rascals.",
+        "options": [
+          "weeded",
+          "destroyed",
+          "uprooted",
+          "cultivated"
+        ],
+        "answer": "C",
+        "explanation": "If crops are planted, the opposite action is to uproot them.",
+        "displayQuestion": "The crops which the farmer <u>planted</u> were _____ by a group of rascals."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The drug he took seems to be _____ his illness instead of alleviating it.",
+        "options": [
+          "destroying",
+          "aggravating",
+          "relieving",
+          "nauseating"
+        ],
+        "answer": "B",
+        "explanation": "\"Alleviating\" means reducing or relieving. The opposite is aggravating.",
+        "displayQuestion": "The drug he took seems to be _____ his illness instead of <u>alleviating</u> it."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The management of any establishment should be _____ their workers' welfare rather than being indifferent to it.",
+        "options": [
+          "interested in",
+          "careful of",
+          "concerned about",
+          "opposed to"
+        ],
+        "answer": "C",
+        "explanation": "Someone who is indifferent is unconcerned. The opposite is concerned about.",
+        "displayQuestion": "The management of any establishment should be _____ their workers' welfare rather than being <u>indifferent to</u> it."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The principal asked the student to give him a concise account of the incident and avoid being _____.",
+        "options": [
+          "interesting",
+          "funny",
+          "verbose",
+          "exalting"
+        ],
+        "answer": "C",
+        "explanation": "\"Concise\" means brief. The opposite is verbose.",
+        "displayQuestion": "The principal asked the student to give him a <u>concise</u> account of the incident and avoid being _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "By evening the fish which the trader purchased in the morning had been _____.",
+        "options": [
+          "destroyed",
+          "distributed",
+          "sold",
+          "vandalised"
+        ],
+        "answer": "C",
+        "explanation": "The opposite transaction of purchasing is selling.",
+        "displayQuestion": "By evening the fish which the trader <u>purchased</u> in the morning had been _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The little boy was able to _____ the candle light which his father had kindled.",
+        "options": [
+          "ignite",
+          "extinguish",
+          "switch",
+          "destroy"
+        ],
+        "answer": "B",
+        "explanation": "\"Kindled\" means lit. The opposite is extinguished.",
+        "displayQuestion": "The little boy was able to _____ the candle light which his father had <u>kindled</u>."
+      },
+      {
+        "section": "Antonyms",
+        "question": "Initially I thought the strict man hated me but I _____ discovered that he really loved me.",
+        "options": [
+          "eventually",
+          "firstly",
+          "really",
+          "now"
+        ],
+        "answer": "A",
+        "explanation": "\"Initially\" contrasts with \"eventually.\"",
+        "displayQuestion": "<u>Initially</u> I thought the strict man hated me but I _____ discovered that he really loved me."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The elders should try as much as possible to motivate the youths rather than _____ them.",
+        "options": [
+          "destroy",
+          "harm",
+          "punish",
+          "discourage"
+        ],
+        "answer": "D",
+        "explanation": "The opposite of motivate is discourage.",
+        "displayQuestion": "The elders should try as much as possible to <u>motivate</u> the youths rather than _____ them."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The comments which the principal made about the teacher seemed innocuous at first but on second thought the teacher considered them _____.",
+        "options": [
+          "useful",
+          "harmful",
+          "helpful",
+          "polite"
+        ],
+        "answer": "B",
+        "explanation": "\"Innocuous\" means harmless. The opposite is harmful.",
+        "displayQuestion": "The comments which the principal made about the teacher seemed <u>innocuous</u> at first but on second thought the teacher considered them _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The _____ services offered by the new banks contrast sharply with the manual operations of the old ones.",
+        "options": [
+          "electrical",
+          "mechanical",
+          "condensed",
+          "computerised"
+        ],
+        "answer": "D",
+        "explanation": "The opposite of manual operations is computerised operations.",
+        "displayQuestion": "The _____ services offered by the new banks contrast sharply with the <u>manual</u> operations of the old ones."
+      },
+      {
+        "section": "Antonyms",
+        "question": "He hid his enmity with a pretence of _____.",
+        "options": [
+          "affection",
+          "friendship",
+          "cordiality",
+          "kindness"
+        ],
+        "answer": "B",
+        "explanation": "\"Enmity\" means hostility. The opposite is friendship.",
+        "displayQuestion": "He hid his <u>enmity</u> with a pretence of _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The accused denied having murdered his friend though he _____ he had visited him on the day he was murdered.",
+        "options": [
+          "accepted",
+          "consented",
+          "concealed",
+          "agreed"
+        ],
+        "answer": "A",
+        "explanation": "The opposite of denied is accepted/admitted.",
+        "displayQuestion": "The accused <u>denied</u> having murdered his friend though he _____ he had visited him on the day he was murdered."
+      },
+      {
+        "section": "Antonyms",
+        "question": "Whereas Mr Tony is quite mean with donations, his wife is quite _____.",
+        "options": [
+          "kindly",
+          "frugal",
+          "generous",
+          "miserly"
+        ],
+        "answer": "C",
+        "explanation": "A mean person is stingy; the opposite is generous.",
+        "displayQuestion": "Whereas Mr Tony is quite <u>mean</u> with donations, his wife is quite _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The two men fighting over the piece of land paraded a receipt but one was authentic and the other _____.",
+        "options": [
+          "real",
+          "genuine",
+          "feasible",
+          "fake"
+        ],
+        "answer": "D",
+        "explanation": "The opposite of authentic is fake.",
+        "displayQuestion": "The two men fighting over the piece of land paraded a receipt but one was <u>authentic</u> and the other _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "If you want to be clearly understood your speech must be explicit and not _____.",
+        "options": [
+          "long",
+          "wordy",
+          "vague",
+          "flamboyant"
+        ],
+        "answer": "C",
+        "explanation": "\"Explicit\" means clear. The opposite is vague.",
+        "displayQuestion": "If you want to be clearly understood your speech must be <u>explicit</u> and not _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "There was chaos all over the place and the police had to work extra hard to restore _____.",
+        "options": [
+          "order",
+          "peace",
+          "calmness",
+          "quietness"
+        ],
+        "answer": "A",
+        "explanation": "The direct opposite of chaos is order.",
+        "displayQuestion": "There was <u>chaos</u> all over the place and the police had to work extra hard to restore _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "As the invading soldiers advanced, the opposing ones _____.",
+        "options": [
+          "attacked",
+          "retreated",
+          "prepared",
+          "retrogressed"
+        ],
+        "answer": "B",
+        "explanation": "The opposite of advancing is retreating.",
+        "displayQuestion": "As the invading soldiers <u>advanced</u>, the opposing ones _____."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The seemingly unrepentant student eventually showed some _____ for his offence.",
+        "options": [
+          "apathy",
+          "abrasiveness",
+          "remorse",
+          "pain"
+        ],
+        "answer": "C",
+        "explanation": "An unrepentant person shows no remorse. The opposite is remorse.",
+        "displayQuestion": "The seemingly <u>unrepentant</u> student eventually showed some _____ for his offence."
+      },
+      {
+        "section": "Antonyms",
+        "question": "He became quite exhausted after the marathon race and he needed something to _____ him.",
+        "options": [
+          "rejuvenate",
+          "replace",
+          "refill",
+          "recuperate"
+        ],
+        "answer": "A",
+        "explanation": "To rejuvenate is to restore energy to someone who is exhausted.",
+        "displayQuestion": "He became quite <u>exhausted</u> after the marathon race and he needed something to _____ him."
+      },
+      {
+        "section": "Antonyms",
+        "question": "The politicians usually live in affluence whilst many of those who voted them into power live in _____.",
+        "options": [
+          "misery",
+          "suffering",
+          "paucity",
+          "poverty"
+        ],
+        "answer": "D",
+        "explanation": "The opposite of affluence is poverty.",
+        "displayQuestion": "The politicians usually live in <u>affluence</u> whilst many of those who voted them into power live in _____."
+      }
+    ]
+  }
+};
+
+const bank = window.QUESTION_BANK.questionBanks.ss1_3_vocabulary;
+const meta = window.QUESTION_BANK.metadata;
+const letters = ["A","B","C","D"];
+const state = {
+  current: 0,
+  answers: Array(bank.length).fill(null),
+  flagged: Array(bank.length).fill(false),
+  started: false,
+  submitted: false,
+  remaining: meta.durationMinutes * 60,
+  timerId: null,
+  candidateName: "",
+  candidateGroup: ""
+};
+
+const el = {
+  startView: document.getElementById("startView"),
+  examView: document.getElementById("examView"),
+  resultView: document.getElementById("resultView"),
+  candidateName: document.getElementById("candidateName"),
+  candidateClass: document.getElementById("candidateClass"),
+  examClassBadge: document.getElementById("examClassBadge"),
+  sectionInstruction: document.getElementById("sectionInstruction"),
+  startBtn: document.getElementById("startBtn"),
+  dashName: document.getElementById("dashName"),
+  dashGroup: document.getElementById("dashGroup"),
+  currentIndex: document.getElementById("currentIndex"),
+  totalQuestions: document.getElementById("totalQuestions"),
+  timer: document.getElementById("timer"),
+  submitTopBtn: document.getElementById("submitTopBtn"),
+  sectionBadge: document.getElementById("sectionBadge"),
+  questionNumber: document.getElementById("questionNumber"),
+  questionText: document.getElementById("questionText"),
+  optionList: document.getElementById("optionList"),
+  prevBtn: document.getElementById("prevBtn"),
+  nextBtn: document.getElementById("nextBtn"),
+  flagBtn: document.getElementById("flagBtn"),
+  paletteGrid: document.getElementById("paletteGrid"),
+  submitModal: document.getElementById("submitModal"),
+  modalAnswered: document.getElementById("modalAnswered"),
+  modalUnanswered: document.getElementById("modalUnanswered"),
+  cancelSubmitBtn: document.getElementById("cancelSubmitBtn"),
+  confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+  resultName: document.getElementById("resultName"),
+  resultGroup: document.getElementById("resultGroup"),
+  resTotal: document.getElementById("resTotal"),
+  resCorrect: document.getElementById("resCorrect"),
+  resWrong: document.getElementById("resWrong"),
+  resUnattempted: document.getElementById("resUnattempted"),
+  resScore: document.getElementById("resScore"),
+  resMarks: document.getElementById("resMarks"),
+  reviewList: document.getElementById("reviewList")
+};
+
+function escapeHtml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function formatTime(seconds) {
+  const mins = Math.floor(seconds / 60).toString().padStart(2, "0");
+  const secs = Math.max(0, seconds % 60).toString().padStart(2, "0");
+  return `${mins}:${secs}`;
+}
+
+function getAnsweredCount() {
+  return state.answers.filter(Boolean).length;
+}
+
+function renderPalette() {
+  el.paletteGrid.innerHTML = "";
+  bank.forEach((_, index) => {
+    const btn = document.createElement("button");
+    btn.className = "pill";
+    if (state.answers[index]) btn.classList.add("answered");
+    if (state.flagged[index]) btn.classList.add("flagged");
+    if (index === state.current) btn.classList.add("current");
+    btn.textContent = index + 1;
+    btn.addEventListener("click", () => {
+      state.current = index;
+      renderQuestion();
+    });
+    el.paletteGrid.appendChild(btn);
+  });
+}
+
+function selectAnswer(index, optionLetter) {
+  state.answers[index] = optionLetter;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const item = bank[state.current];
+  el.currentIndex.textContent = state.current + 1;
+  el.questionNumber.textContent = state.current + 1;
+  el.questionText.innerHTML = item.displayQuestion || item.question;
+  el.sectionBadge.textContent = `Section: ${item.section}`;
+  el.sectionInstruction.innerHTML = item.section === "Synonyms"
+    ? "<strong>Instruction:</strong> From options A to D, choose the word nearest in meaning to the <strong>underlined</strong> word or group of words as it is used in the sentence."
+    : "<strong>Instruction:</strong> Choose the option that is most nearly opposite in meaning to the <strong>underlined</strong> word or group of words and that correctly completes the sentence.";
+  el.prevBtn.disabled = state.current === 0;
+  el.nextBtn.textContent = state.current === bank.length - 1 ? "Last Question" : "Next";
+  el.flagBtn.classList.toggle("active", state.flagged[state.current]);
+  el.flagBtn.textContent = state.flagged[state.current] ? "Unflag Question" : "Flag Question";
+
+  el.optionList.innerHTML = "";
+  item.options.forEach((option, idx) => {
+    const letter = letters[idx];
+    const wrapper = document.createElement("label");
+    wrapper.className = "option";
+    if (state.answers[state.current] === letter) {
+      wrapper.classList.add("selected");
+    }
+    wrapper.innerHTML = `
+      <input type="radio" name="option" value="${letter}" ${state.answers[state.current] === letter ? "checked" : ""} />
+      <div><strong>${letter}.</strong> ${escapeHtml(option)}</div>
+    `;
+    wrapper.querySelector("input").addEventListener("change", () => selectAnswer(state.current, letter));
+    el.optionList.appendChild(wrapper);
+  });
+
+  renderPalette();
+}
+
+function updateTimer() {
+  el.timer.textContent = formatTime(state.remaining);
+}
+
+function startTimer() {
+  updateTimer();
+  state.timerId = window.setInterval(() => {
+    state.remaining -= 1;
+    updateTimer();
+    if (state.remaining <= 0) {
+      state.remaining = 0;
+      updateTimer();
+      submitTest(true);
+    }
+  }, 1000);
+}
+
+function openSubmitModal() {
+  const answered = getAnsweredCount();
+  el.modalAnswered.textContent = answered;
+  el.modalUnanswered.textContent = bank.length - answered;
+  el.submitModal.classList.remove("hidden");
+}
+
+function closeSubmitModal() {
+  el.submitModal.classList.add("hidden");
+}
+
+function computeResults() {
+  let correct = 0;
+  let wrong = 0;
+  let unattempted = 0;
+  bank.forEach((question, index) => {
+    const selected = state.answers[index];
+    if (!selected) {
+      unattempted += 1;
+    } else if (selected === question.answer) {
+      correct += 1;
+    } else {
+      wrong += 1;
+    }
+  });
+  const score = correct;
+  const percentage = Math.round((score / bank.length) * 100);
+  const marks = score * meta.marksPerQuestion;
+  return { correct, wrong, unattempted, score, percentage, marks };
+}
+
+function renderResults(autoSubmitted) {
+  const results = computeResults();
+  el.resultName.textContent = state.candidateName;
+  el.resultGroup.textContent = state.candidateGroup;
+  el.resTotal.textContent = bank.length;
+  el.resCorrect.textContent = results.correct;
+  el.resWrong.textContent = results.wrong;
+  el.resUnattempted.textContent = results.unattempted;
+  el.resScore.textContent = `${results.score}/${bank.length}`;
+  el.resMarks.textContent = `${results.marks}/100 • ${results.percentage}%`;
+
+  const existingAutoNotice = el.resultView.querySelector(".auto-submit-notice");
+  if (existingAutoNotice) existingAutoNotice.remove();
+  if (autoSubmitted) {
+    const notice = document.createElement("div");
+    notice.className = "notice warning auto-submit-notice";
+    notice.style.marginBottom = "16px";
+    notice.innerHTML = "<strong>Time Up:</strong> The test submitted automatically at 00:00.";
+    el.resultView.prepend(notice);
+  }
+
+  el.reviewList.innerHTML = "";
+  bank.forEach((question, index) => {
+    const selected = state.answers[index];
+    const isCorrect = selected === question.answer;
+    const statusClass = !selected ? "missed" : isCorrect ? "correct" : "wrong";
+    const yourAnswerText = selected ? `${selected}. ${question.options[letters.indexOf(selected)]}` : "Not Attempted";
+    const correctText = `${question.answer}. ${question.options[letters.indexOf(question.answer)]}`;
+    const item = document.createElement("div");
+    item.className = "reviewItem";
+    item.innerHTML = `
+      <h4>Question ${index + 1} <span class="choiceTag ${statusClass}">${!selected ? "Unattempted" : isCorrect ? "Correct" : "Wrong"}</span></h4>
+      <div class="small" style="margin-bottom:10px;">Section: ${escapeHtml(question.section)}</div>
+      <div>${escapeHtml(question.question)}</div>
+      <div style="margin-top:12px;">
+        <span class="choiceTag ${selected && !isCorrect ? "wrong" : !selected ? "missed" : "correct"}">Your Answer: ${escapeHtml(yourAnswerText)}</span>
+        <span class="choiceTag correct">Correct Answer: ${escapeHtml(correctText)}</span>
+        ${state.flagged[index] ? '<span class="choiceTag missed">Flagged</span>' : ''}
+      </div>
+      <p class="small" style="margin-top:12px;"><strong>Explanation:</strong> ${escapeHtml(question.explanation)}</p>
+    `;
+    el.reviewList.appendChild(item);
+  });
+}
+
+function submitTest(autoSubmitted) {
+  if (state.submitted) return;
+  state.submitted = true;
+  if (state.timerId) window.clearInterval(state.timerId);
+  closeSubmitModal();
+  el.examView.classList.add("hidden");
+  el.resultView.classList.remove("hidden");
+  renderResults(autoSubmitted);
+}
+
+function startTest() {
+  const name = el.candidateName.value.trim();
+  if (!name) {
+    alert("Please enter the student's full name before starting the test.");
+    el.candidateName.focus();
+    return;
+  }
+  state.candidateName = name;
+  state.candidateGroup = el.candidateClass.value.trim() || "SS 1";
+  state.current = 0;
+  state.answers = Array(bank.length).fill(null);
+  state.flagged = Array(bank.length).fill(false);
+  state.started = true;
+  state.submitted = false;
+  state.remaining = meta.durationMinutes * 60;
+  if (state.timerId) window.clearInterval(state.timerId);
+  el.dashName.textContent = state.candidateName;
+  el.dashGroup.textContent = state.candidateGroup;
+  el.examClassBadge.textContent = `Class: ${state.candidateGroup}`;
+  el.totalQuestions.textContent = bank.length;
+  el.startView.classList.add("hidden");
+  el.examView.classList.remove("hidden");
+  renderQuestion();
+  startTimer();
+}
+
+el.startBtn.addEventListener("click", startTest);
+el.prevBtn.addEventListener("click", () => {
+  if (state.current > 0) {
+    state.current -= 1;
+    renderQuestion();
+  }
+});
+el.nextBtn.addEventListener("click", () => {
+  if (state.current < bank.length - 1) {
+    state.current += 1;
+    renderQuestion();
+  }
+});
+el.flagBtn.addEventListener("click", () => {
+  state.flagged[state.current] = !state.flagged[state.current];
+  renderQuestion();
+});
+el.submitTopBtn.addEventListener("click", openSubmitModal);
+el.cancelSubmitBtn.addEventListener("click", closeSubmitModal);
+el.confirmSubmitBtn.addEventListener("click", () => submitTest(false));
+
+updateTimer();
+</script>
+</body>
+</html>
